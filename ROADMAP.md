@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-22T16:07Z (merge main for PR #427)
+Last updated: 2026-12-22T16:22Z (merge main for PR #426)
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 154 | 158 | 97% |
+| 7 (backlog) | Backlog | 158 | 162 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -386,6 +386,10 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.157** test(main): pin `newFlagSet` boundary behaviour at `cmd/stellar-gauge/main.go:147` (issue #321). S. Deps: none. Done when: `cmd/stellar-gauge/main_test.go` asserts empty inputs still return a non-nil flag set and representative inputs print the usage line and registered flag, failing on behaviour change. (done 2026-12-21; issue #321)
 - [x] **7.158** test(decode): pin `unknownKeys` boundary behaviour at `internal/policy/decode.go:54`. S. Deps: none. Done when: `internal/policy/decode_test.go` asserts no undecoded keys return an empty string and several return their dotted paths sorted and comma-joined. (done 2026-12-20; issue #350)
 - [x] **7.159** test(role): pin `IsValid` boundary behaviour at `internal/model/role.go:17` (issue #340). S. Deps: none. Done when: `internal/model/role_test.go` asserts empty and unknown roles return false and the five declared roles return true. (done 2026-12-20; issue #340)
+- [x] **7.160** test(audit): pin `auditCommand` boundary behaviour at `cmd/stellar-gauge/audit.go:15`. S. Deps: none. Done when: `cmd/stellar-gauge/audit_test.go` calls `auditCommand` with a boundary `-h` input and asserts exit 0 with empty stdout, plus a representative policy-backed audit that returns 0 and prints the account report, failing on behaviour change. (done 2026-12-20; issue #306)
+- [x] **7.161** test(check): pin `checkCommand` boundary behaviour at `cmd/stellar-gauge/check.go:15`. S. Deps: none. Done when: `cmd/stellar-gauge/check_test.go` calls `checkCommand` with a boundary `-h` input and asserts exit 0, plus a representative check run against the injected source that returns 0 and prints the account report, failing on behaviour change. (done 2026-12-20; issue #307)
+- [x] **7.162** test(check): pin `validateAccountArgs` boundary behaviour at `cmd/stellar-gauge/check.go:82`. S. Deps: none. Done when: `cmd/stellar-gauge/check_test.go` calls `validateAccountArgs` with nil and empty boundary inputs asserting nil, a valid G address asserting nil, and representative seed, muxed, contract and malformed values asserting a non-nil error that does not echo the value. (done 2026-12-20; issue #308)
+- [x] **7.163** test(diff): pin `diffCommand` boundary behaviour at `cmd/stellar-gauge/diff.go:18`. S. Deps: none. Done when: `cmd/stellar-gauge/diff_test.go` calls `diffCommand` with a boundary `-h` input and asserts exit 0, plus a representative policy-backed matching baseline that returns 0 and prints the no-drift report, failing on behaviour change. (done 2026-12-20; issue #309)
 
 ## 6. Dependency map (critical path)
 
@@ -437,6 +441,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-22 | Tasks 7.160 to 7.163 (close #306, #307, #308, #309): added focused tests for `auditCommand`, `checkCommand`, `validateAccountArgs` and `diffCommand` at their boundaries and representative inputs in `cmd/stellar-gauge/audit_test.go`, `check_test.go` and `diff_test.go`, with `project_structure.md` listing the new files. No production code changed; the generator gained four matching backlog rows. | 7.160, 7.161, 7.162, 7.163 |
 | 2026-12-21 | CI follow-up for tasks 7.154 to 7.157: kept the four focused CLI boundary cases as subtests under the existing `TestRunCLIRepresentative`, so the test-count badge remains unchanged in a pull request and is refreshed by the maintainer after merge. | 7.154, 7.155, 7.156, 7.157 |
 | 2026-12-21 | Task 7.157 (closing #321): added a focused test for `newFlagSet` with empty inputs and representative usage output including a registered flag. No production code changed; the generator gained the matching backlog row. | 7.157 |
 | 2026-12-21 | Task 7.156 (closing #320): added a focused test for `stringList.Len` with an empty and a two-value list. No production code changed; the generator gained the matching backlog row. | 7.156 |

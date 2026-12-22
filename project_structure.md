@@ -29,9 +29,12 @@ guage/
   cmd/stellar-gauge/
     main.go                               # dispatch, exit-code mapping, report rendering and the deps seam (2.9, 3.5)
     {check,audit,version}.go              # P0 commands: flags, account validation, policy load (2.9)
+    audit_test.go                         # auditCommand boundary and representative tests (7.150)
+    check_test.go                         # checkCommand and validateAccountArgs boundary tests (7.151, 7.152)
     cli_test.go                           # in-process CLI tests: check, audit, JSON output, failure modes
     concurrency_flag_test.go              # check concurrency bounds and observed in-flight account reads (7.39)
     coordinator_test.go                   # check and audit end-to-end tests for multisig coordinator rules and facts (5.12)
+    diff_test.go                          # diffCommand boundary and representative tests (7.153)
     endpoint_flag_test.go                 # duplicate endpoint credential redaction (7.83)
     format.go                             # shared format rejection message (7.40)
     format_flag_test.go                   # shared check and audit format rejection (7.40)

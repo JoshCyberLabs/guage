@@ -245,6 +245,10 @@ backlog() {
     '7.157	type: test	area: model	test(main): pin newFlagSet boundary behaviour at cmd/stellar-gauge/main.go:147' \
     '7.158	type: test	area: policy	test(decode): pin unknownKeys boundary behaviour at internal/policy/decode.go:54' \
     '7.159	type: test	area: model	test(role): pin IsValid boundary behaviour at internal/model/role.go:17' \
+    '7.160	type: test	area: model	test(audit): pin auditCommand boundary behaviour at cmd/stellar-gauge/audit.go:15' \
+    '7.161	type: test	area: model	test(check): pin checkCommand boundary behaviour at cmd/stellar-gauge/check.go:15' \
+    '7.162	type: test	area: model	test(check): pin validateAccountArgs boundary behaviour at cmd/stellar-gauge/check.go:82' \
+    '7.163	type: test	area: model	test(diff): pin diffCommand boundary behaviour at cmd/stellar-gauge/diff.go:18' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \
