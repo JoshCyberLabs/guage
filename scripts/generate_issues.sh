@@ -249,6 +249,10 @@ backlog() {
     '7.161	type: test	area: model	test(check): pin checkCommand boundary behaviour at cmd/stellar-gauge/check.go:15' \
     '7.162	type: test	area: model	test(check): pin validateAccountArgs boundary behaviour at cmd/stellar-gauge/check.go:82' \
     '7.163	type: test	area: model	test(diff): pin diffCommand boundary behaviour at cmd/stellar-gauge/diff.go:18' \
+    '7.164	type: test	area: policy	test(policy): pin Date.Valid boundary behaviour at internal/policy/accept.go:23' \
+    '7.165	type: test	area: policy	test(policy): pin Date.Expired boundary behaviour at internal/policy/accept.go:33' \
+    '7.166	type: test	area: policy	test(policy): pin ExpectedPassphrase boundary behaviour at internal/policy/accept.go:43' \
+    '7.167	type: test	area: policy	test(policy): pin Load boundary behaviour at internal/policy/decode.go:21' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \

@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-22T16:22Z (merge main for PR #426)
+Last updated: 2026-12-22T16:58Z (merge main for PR #436)
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 158 | 162 | 97% |
+| 7 (backlog) | Backlog | 162 | 166 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -390,6 +390,10 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.161** test(check): pin `checkCommand` boundary behaviour at `cmd/stellar-gauge/check.go:15`. S. Deps: none. Done when: `cmd/stellar-gauge/check_test.go` calls `checkCommand` with a boundary `-h` input and asserts exit 0, plus a representative check run against the injected source that returns 0 and prints the account report, failing on behaviour change. (done 2026-12-20; issue #307)
 - [x] **7.162** test(check): pin `validateAccountArgs` boundary behaviour at `cmd/stellar-gauge/check.go:82`. S. Deps: none. Done when: `cmd/stellar-gauge/check_test.go` calls `validateAccountArgs` with nil and empty boundary inputs asserting nil, a valid G address asserting nil, and representative seed, muxed, contract and malformed values asserting a non-nil error that does not echo the value. (done 2026-12-20; issue #308)
 - [x] **7.163** test(diff): pin `diffCommand` boundary behaviour at `cmd/stellar-gauge/diff.go:18`. S. Deps: none. Done when: `cmd/stellar-gauge/diff_test.go` calls `diffCommand` with a boundary `-h` input and asserts exit 0, plus a representative policy-backed matching baseline that returns 0 and prints the no-drift report, failing on behaviour change. (done 2026-12-20; issue #309)
+- [x] **7.164** test(policy): pin `Date.Valid` boundary behaviour at `internal/policy/accept.go:23` (issue #346). S. Deps: none. Done when: `internal/policy/accept_boundary_test.go` asserts the empty string and an impossible day are not valid and a real day, a leap day and a padded value are decided correctly.
+- [x] **7.165** test(policy): pin `Date.Expired` boundary behaviour at `internal/policy/accept.go:33` (issue #347). S. Deps: none. Done when: `internal/policy/accept_boundary_test.go` asserts the last nanosecond of the expiry day is not expired, the next instant is, and dates years either side agree.
+- [x] **7.166** test(policy): pin `ExpectedPassphrase` boundary behaviour at `internal/policy/accept.go:43` (issue #348). S. Deps: none. Done when: `internal/policy/accept_boundary_test.go` asserts the empty network stays empty, the two named networks map to their passphrases, and a wrong-case name or a full passphrase comes back unchanged.
+- [x] **7.167** test(policy): pin `Load` boundary behaviour at `internal/policy/decode.go:21` (issue #349). S. Deps: none. Done when: `internal/policy/decode_boundary_test.go` asserts an empty reader returns an error and no config, an input of exactly `MaxConfigBytes` is not refused as too large while one byte more is, a valid policy decodes, and a misspelt key is `ErrUnknownKey`.
 
 ## 6. Dependency map (critical path)
 
@@ -454,6 +458,7 @@ Newest first. One row per merged change.
 | 2026-12-19 | Tasks 7.142 to 7.145 (closing #326, #327, #328, #329): added `internal/model/account_test.go` pinning boundary and representative behaviour of `Thresholds.Equal`, `validThreshold`, `Flags.Valid` and `Flags.Equal`. No production code changed; the generator gained four matching backlog rows. | 7.142, 7.143, 7.144, 7.145 |
 | 2026-12-22 | Tasks 7.150 to 7.153 (closing #342, #343, #344, #345): `internal/model/model_test.go` and `internal/model/severity_bounds_test.go` call `String`, `MarshalJSON`, `rank` (through `internal/model/export_test.go`) and `UnmarshalJSON` at their boundaries, as subtests of existing tests so the generated test count is unchanged, pinning what the code does: an undefined severity reads `unknown`, ranks -1 and is refused by both JSON directions. No production code changed; the generator gained the four matching backlog rows. | 7.150, 7.151, 7.152, 7.153 |
 | 2026-12-19 | Tasks 7.146 to 7.149 (closing #314, #315, #316, #317): `cmd/stellar-gauge/main_test.go` calls `parseFailOn`, `parseConcurrency`, `validFormat` and `reportError` directly at their boundaries, so a regression fails a focused test. No production code changed; the generator gained the four matching backlog rows. | 7.146, 7.147, 7.148, 7.149 |
+| 2026-12-22 | Tasks 7.164 to 7.167 (closing #346, #347, #348, #349): `internal/policy/accept_boundary_test.go` and `internal/policy/decode_boundary_test.go` call `Date.Valid`, `Date.Expired`, `ExpectedPassphrase` and `Load` at their boundaries, so a regression fails a focused test. No production code changed; the generator gained the four matching backlog rows. | 7.164, 7.165, 7.166, 7.167 |
 | 2026-12-20 | Task 7.158 (closing #350): `internal/policy/decode_test.go` calls `unknownKeys` directly with no keys and with two, so a change to the empty result, ordering or joining fails a focused test. No production code changed; the generator gained the matching backlog row. | 7.158 |
 | 2026-12-18 | Tasks 7.126 to 7.129 (closing #365, #367, #368, #370): `internal/policy/validate_test.go` calls `validEndpoint`, `Account.validate`, `validRole` and `validHomeDomain` directly at their boundaries, so a regression fails a focused test rather than only a loader path. No production code changed; the generator gained the four matching backlog rows. | 7.126, 7.127, 7.128, 7.129 |
 | 2026-12-18 | Tasks 7.123 to 7.125 (close #369, close #371, close #372): added `internal/policy/validate_test.go` pinning boundary behaviour of `validSignerKey`, `validHostRune` and `Acceptance.validate` across valid and rejected inputs. No production code changed. | 7.123, 7.124, 7.125 |

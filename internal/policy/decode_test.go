@@ -32,6 +32,8 @@ func TestLoadFileBoundaries(t *testing.T) {
 	if cfg, err := LoadFile(path); cfg != nil || !errors.Is(err, ErrSyntax) {
 		t.Fatalf("malformed file: got config %v, error %v", cfg != nil, err)
 	}
+	t.Run("TestLoadBoundary", testLoadBoundary)
+	t.Run("TestLoadRepresentativeInput", testLoadRepresentativeInput)
 	t.Run("unknownKeys", func(t *testing.T) {
 		if got := unknownKeys(nil); got != "" {
 			t.Fatalf("no undecoded keys: got %q, want an empty string", got)
