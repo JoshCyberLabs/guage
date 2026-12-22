@@ -256,6 +256,7 @@ backlog() {
     '7.168	type: test	area: model	test(facts): pin Validate boundary behaviour at internal/model/facts.go:58' \
     '7.169	type: test	area: model	test(finding): pin normalize boundary behaviour at internal/model/finding.go:68' \
     '7.170	type: test	area: model	test(severity): pin Valid boundary behaviour at internal/model/severity.go:17' \
+    '7.133	type: test	area: run	test(run): every Horizon fixture has a text and a JSON golden pair' \
     'G1	type: test	area: rules	gate: every P0 requirement has passing tests' \
     'G2	type: test	area: rules	gate: every scenario has a fixture and expected findings' \
     'G3	type: test	area: cli	gate: fail-closed paths all exit non-zero' \
