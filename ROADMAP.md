@@ -1,6 +1,6 @@
 # ROADMAP: Gauge
 
-Last updated: 2026-12-22T16:58Z (merge main for PR #436)
+Last updated: 2026-12-22T17:00Z (merge main for PR #435)
 
 Roadmap version: 3
 
@@ -41,7 +41,7 @@ The repository is 100% ready when every task in Phases 0 to 6 is done and every 
 | 4 | Dogfood and release v0.1.0 | 4 | 9 | 44% |
 | 5 | v0.2 features | 11 | 12 | 91% |
 | 6 | Release v0.2.0 and community | 3 | 5 | 60% |
-| 7 (backlog) | Backlog | 162 | 166 | 97% |
+| 7 (backlog) | Backlog | 165 | 169 | 97% |
 | **Phases 0 to 6** | **Readiness total** | **73** | **81** | **90%** |
 | Gates | G1 to G10 | 8 | 10 | 80% |
 <!-- PROGRESS:END -->
@@ -394,6 +394,9 @@ Constraint on the two remaining experimental tasks: Gauge never builds or submit
 - [x] **7.165** test(policy): pin `Date.Expired` boundary behaviour at `internal/policy/accept.go:33` (issue #347). S. Deps: none. Done when: `internal/policy/accept_boundary_test.go` asserts the last nanosecond of the expiry day is not expired, the next instant is, and dates years either side agree.
 - [x] **7.166** test(policy): pin `ExpectedPassphrase` boundary behaviour at `internal/policy/accept.go:43` (issue #348). S. Deps: none. Done when: `internal/policy/accept_boundary_test.go` asserts the empty network stays empty, the two named networks map to their passphrases, and a wrong-case name or a full passphrase comes back unchanged.
 - [x] **7.167** test(policy): pin `Load` boundary behaviour at `internal/policy/decode.go:21` (issue #349). S. Deps: none. Done when: `internal/policy/decode_boundary_test.go` asserts an empty reader returns an error and no config, an input of exactly `MaxConfigBytes` is not refused as too large while one byte more is, a valid policy decodes, and a misspelt key is `ErrUnknownKey`.
+- [x] **7.168** test(facts): pin Validate boundary behaviour at `internal/model/facts.go:58`. S. Deps: none. Done when: `internal/model/facts_validate_test.go` asserts a nil receiver and a zero value return nil, a verdict without a passphrase returns `ErrIdentityNetworkPair`, a consistent identity returns nil, and Validate leaves the block unchanged. (done 2026-12-22; issue #334)
+- [x] **7.169** test(finding): pin `normalize` boundary behaviour at `internal/model/finding.go:68`. S. Deps: none. Done when: `internal/model/finding_normalize_boundary_test.go` asserts empty, whitespace-only and format-character-only input return an empty string, ordinary input collapses whitespace only, and the function is idempotent. (done 2026-12-22; issue #339)
+- [x] **7.170** test(severity): pin `Valid` boundary behaviour at `internal/model/severity.go:17`. S. Deps: none. Done when: `internal/model/severity_valid_test.go` asserts one below `SevInfo` and one above `SevHigh` return false, every defined value returns true, and the valid range ends where `String` stops naming values. (done 2026-12-22; issue #341)
 
 ## 6. Dependency map (critical path)
 
@@ -445,6 +448,7 @@ Newest first. One row per merged change.
 
 | Date (UTC) | Change | Tasks |
 |---|---|---|
+| 2026-12-22 | Tasks 7.168 to 7.170 (closing #334, #339, #341): `internal/model` gains focused boundary tests for `AccountFacts.Validate`, `normalize` and `Severity.Valid`, so a regression in any of them fails a test that names it. The existing tests already covered parts of each; the new ones add the edges (one below and one above the severity range, whitespace-only and format-only input, nil and zero blocks) and, for `Valid`, tie the range to `String`. No production code changed; the generator gained the three matching backlog rows. | 7.168, 7.169, 7.170 |
 | 2026-12-22 | Tasks 7.160 to 7.163 (close #306, #307, #308, #309): added focused tests for `auditCommand`, `checkCommand`, `validateAccountArgs` and `diffCommand` at their boundaries and representative inputs in `cmd/stellar-gauge/audit_test.go`, `check_test.go` and `diff_test.go`, with `project_structure.md` listing the new files. No production code changed; the generator gained four matching backlog rows. | 7.160, 7.161, 7.162, 7.163 |
 | 2026-12-21 | CI follow-up for tasks 7.154 to 7.157: kept the four focused CLI boundary cases as subtests under the existing `TestRunCLIRepresentative`, so the test-count badge remains unchanged in a pull request and is refreshed by the maintainer after merge. | 7.154, 7.155, 7.156, 7.157 |
 | 2026-12-21 | Task 7.157 (closing #321): added a focused test for `newFlagSet` with empty inputs and representative usage output including a registered flag. No production code changed; the generator gained the matching backlog row. | 7.157 |
